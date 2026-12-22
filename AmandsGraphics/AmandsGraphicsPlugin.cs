@@ -139,6 +139,14 @@ public class AmandsGraphicsPlugin : BaseUnityPlugin
     public static ConfigEntry<ETonemap> ShorelineTonemap { get; set; }
     public static ConfigEntry<ETonemap> HideoutTonemap { get; set; }
     public static ConfigEntry<ETonemap> IcebreakerTonemap { get; set; }
+    public static ConfigEntry<bool> IcebreakerOverrideAmbient { get; set; }
+    public static ConfigEntry<float> IcebreakerMysticalGlowIntensity { get; set; }
+    public static ConfigEntry<ETonemap> TerminalTonemap { get; set; }
+    public static ConfigEntry<bool> TerminalOverrideAmbient { get; set; }
+    public static ConfigEntry<float> NightAmbientLift { get; set; }
+    public static ConfigEntry<float> TerminalMysticalGlowIntensity { get; set; }
+    public static ConfigEntry<ETonemap> LabyrinthTonemap { get; set; }
+    public static ConfigEntry<float> LabyrinthMysticalGlowIntensity { get; set; }
 
     public static ConfigEntry<Vector3> GroundZeroACES { get; set; }
     public static ConfigEntry<Vector3> GroundZeroACESS { get; set; }
@@ -166,6 +174,10 @@ public class AmandsGraphicsPlugin : BaseUnityPlugin
     public static ConfigEntry<Vector3> HideoutACESS { get; set; }
     public static ConfigEntry<Vector3> IcebreakerACES { get; set; }
     public static ConfigEntry<Vector3> IcebreakerACESS { get; set; }
+    public static ConfigEntry<Vector3> TerminalACES { get; set; }
+    public static ConfigEntry<Vector3> TerminalACESS { get; set; }
+    public static ConfigEntry<Vector3> LabyrinthACES { get; set; }
+    public static ConfigEntry<Vector3> LabyrinthACESS { get; set; }
 
     public static ConfigEntry<Vector3> GroundZeroFilmic { get; set; }
     public static ConfigEntry<Vector3> GroundZeroFilmicS { get; set; }
@@ -193,6 +205,10 @@ public class AmandsGraphicsPlugin : BaseUnityPlugin
     public static ConfigEntry<Vector3> HideoutFilmicS { get; set; }
     public static ConfigEntry<Vector3> IcebreakerFilmic { get; set; }
     public static ConfigEntry<Vector3> IcebreakerFilmicS { get; set; }
+    public static ConfigEntry<Vector3> TerminalFilmic { get; set; }
+    public static ConfigEntry<Vector3> TerminalFilmicS { get; set; }
+    public static ConfigEntry<Vector3> LabyrinthFilmic { get; set; }
+    public static ConfigEntry<Vector3> LabyrinthFilmicS { get; set; }
 
     public static ConfigEntry<Vector4> HideoutSkyColor { get; set; }
 
@@ -305,6 +321,7 @@ public class AmandsGraphicsPlugin : BaseUnityPlugin
         NVGMoonLightIntensity = Config.Bind(AmandsExperimental, "NVG Moon LightIntensity", 1f, new ConfigDescription("", new AcceptableValueRange<float>(0.5f, 2f), new ConfigurationManagerAttributes { Order = 90 }));
 
         NightAmbientLight = Config.Bind(AmandsExperimental, "Night AmbientLight", EEnabledFeature.Off, new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 80 }));
+        NightAmbientLift = Config.Bind(AmandsExperimental, "Night AmbientLight Lift", 0.03f, new ConfigDescription("Extra ambient light added by Night AmbientLight on maps that set their own ambient (Icebreaker, Terminal)", new AcceptableValueRange<float>(0f, 0.3f), new ConfigurationManagerAttributes { Order = 79, IsAdvanced = true }));
         NightAmbientContrast = Config.Bind(AmandsExperimental, "Night AmbientAmbientContrast", 1.1f, new ConfigDescription("", new AcceptableValueRange<float>(1.1f, 1.15f), new ConfigurationManagerAttributes { Order = 70, IsAdvanced = true }));
         MysticalGlow = Config.Bind(AmandsExperimental, "MysticalGlow", EEnabledFeature.Off, new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 60 }));
         MysticalGlowIntensity = Config.Bind(AmandsExperimental, "MysticalGlow Intensity", 0.05f, new ConfigDescription("", new AcceptableValueRange<float>(0.0f, 0.1f), new ConfigurationManagerAttributes { Order = 50, IsAdvanced = true }));
@@ -381,9 +398,9 @@ public class AmandsGraphicsPlugin : BaseUnityPlugin
         LighthouseFilmicS = Config.Bind("Lighthouse", "FilmicS", new Vector3(0, 0.4f, 0), new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 110, IsAdvanced = true }));
         LighthouseMysticalGlowIntensity = Config.Bind("Lighthouse", "MysticalGlow Intensity", 0.75f, new ConfigDescription("", new AcceptableValueRange<float>(0.0f, 2.0f), new ConfigurationManagerAttributes { Order = 100, IsAdvanced = true }));
 
-        InterchangeNightAmbientContrast = Config.Bind("Interchange", "Night AmbientAmbientContrast", 1.14f, new ConfigDescription("", new AcceptableValueRange<float>(1.1f, 1.15f), new ConfigurationManagerAttributes { Order = 170 }));
-        InterchangeNVGNoiseIntensity = Config.Bind("Interchange", "NVG Noise Intensity", 0.25f, new ConfigDescription("", new AcceptableValueRange<float>(0f, 1f), new ConfigurationManagerAttributes { Order = 158 }));
-        InterchangeNVGAmbientContrast = Config.Bind("Interchange", "NVG AmbientContrast", 1.1f, new ConfigDescription("", new AcceptableValueRange<float>(1f, 1.5f), new ConfigurationManagerAttributes { Order = 156 }));
+        InterchangeNightAmbientContrast = Config.Bind("Interchange", "Night AmbientAmbientContrast", 1.14f, new ConfigDescription("", new AcceptableValueRange<float>(1.1f, 1.15f), new ConfigurationManagerAttributes { Order = 170, IsAdvanced = true }));
+        InterchangeNVGNoiseIntensity = Config.Bind("Interchange", "NVG Noise Intensity", 0.25f, new ConfigDescription("", new AcceptableValueRange<float>(0f, 1f), new ConfigurationManagerAttributes { Order = 158, IsAdvanced = true }));
+        InterchangeNVGAmbientContrast = Config.Bind("Interchange", "NVG AmbientContrast", 1.1f, new ConfigDescription("", new AcceptableValueRange<float>(1f, 1.5f), new ConfigurationManagerAttributes { Order = 156, IsAdvanced = true }));
         InterchangeNVGOriginalSkyColor = Config.Bind("Interchange", "NVG Original Sky Color", 0.7f, new ConfigDescription("Enables back the default sky color for NVG", new AcceptableValueRange<float>(0.001f, 1f), new ConfigurationManagerAttributes { Order = 154, IsAdvanced = true }));
         InterchangeTonemap = Config.Bind("Interchange", "Tonemap", ETonemap.ACES, new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 150 }));
         InterchangeACES = Config.Bind("Interchange", "ACES", new Vector3(20, 0.2f, 18), new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 140, IsAdvanced = true }));
@@ -414,10 +431,27 @@ public class AmandsGraphicsPlugin : BaseUnityPlugin
         ShorelineMysticalGlowIntensity = Config.Bind("Shoreline", "MysticalGlow Intensity", 0.5f, new ConfigDescription("", new AcceptableValueRange<float>(0.0f, 2.0f), new ConfigurationManagerAttributes { Order = 100, IsAdvanced = true }));
 
         IcebreakerTonemap = Config.Bind("Icebreaker", "Tonemap", ETonemap.ACES, new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 150 }));
+        IcebreakerOverrideAmbient = Config.Bind("Icebreaker", "Override Ambient", true, new ConfigDescription("Lets AmandsGraphics add Mystical Glow and Night Ambient Light on top of the map own ambient light. The map ambient is restored when this is off.", null, new ConfigurationManagerAttributes { Order = 155 }));
+        IcebreakerMysticalGlowIntensity = Config.Bind("Icebreaker", "MysticalGlow Intensity", 1.0f, new ConfigDescription("", new AcceptableValueRange<float>(0.0f, 2.0f), new ConfigurationManagerAttributes { Order = 100, IsAdvanced = true }));
         IcebreakerACES = Config.Bind("Icebreaker", "ACES", new Vector3(25, 0.2f, 25), new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 140, IsAdvanced = true }));
         IcebreakerACESS = Config.Bind("Icebreaker", "ACESS", new Vector3(0, 1.1f, 0), new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 130, IsAdvanced = true }));
         IcebreakerFilmic = Config.Bind("Icebreaker", "Filmic", new Vector3(4f, 2.1f, 1.75f), new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 120, IsAdvanced = true }));
         IcebreakerFilmicS = Config.Bind("Icebreaker", "FilmicS", new Vector3(0, 0.65f, 0), new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 110, IsAdvanced = true }));
+
+        TerminalTonemap = Config.Bind("Terminal", "Tonemap", ETonemap.ACES, new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 150 }));
+        TerminalOverrideAmbient = Config.Bind("Terminal", "Override Ambient", true, new ConfigDescription("Lets AmandsGraphics add Mystical Glow and Night Ambient Light on top of the map own ambient light. The map ambient is restored when this is off.", null, new ConfigurationManagerAttributes { Order = 155 }));
+        TerminalMysticalGlowIntensity = Config.Bind("Terminal", "MysticalGlow Intensity", 1.0f, new ConfigDescription("", new AcceptableValueRange<float>(0.0f, 2.0f), new ConfigurationManagerAttributes { Order = 100, IsAdvanced = true }));
+        TerminalACES = Config.Bind("Terminal", "ACES", new Vector3(25, 0.2f, 25), new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 140, IsAdvanced = true }));
+        TerminalACESS = Config.Bind("Terminal", "ACESS", new Vector3(0, 1.1f, 0), new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 130, IsAdvanced = true }));
+        TerminalFilmic = Config.Bind("Terminal", "Filmic", new Vector3(4f, 2.1f, 1.75f), new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 120, IsAdvanced = true }));
+        TerminalFilmicS = Config.Bind("Terminal", "FilmicS", new Vector3(0, 0.65f, 0), new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 110, IsAdvanced = true }));
+
+        LabyrinthTonemap = Config.Bind("Labyrinth", "Tonemap", ETonemap.ACES, new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 150 }));
+        LabyrinthMysticalGlowIntensity = Config.Bind("Labyrinth", "MysticalGlow Intensity", 1.0f, new ConfigDescription("", new AcceptableValueRange<float>(0.0f, 2.0f), new ConfigurationManagerAttributes { Order = 100, IsAdvanced = true }));
+        LabyrinthACES = Config.Bind("Labyrinth", "ACES", new Vector3(25, 0.2f, 25), new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 140, IsAdvanced = true }));
+        LabyrinthACESS = Config.Bind("Labyrinth", "ACESS", new Vector3(0, 1.1f, 0), new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 130, IsAdvanced = true }));
+        LabyrinthFilmic = Config.Bind("Labyrinth", "Filmic", new Vector3(4f, 2.1f, 1.75f), new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 120, IsAdvanced = true }));
+        LabyrinthFilmicS = Config.Bind("Labyrinth", "FilmicS", new Vector3(0, 0.65f, 0), new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 110, IsAdvanced = true }));
 
         HideoutTonemap = Config.Bind("Hideout", "Tonemap", ETonemap.ACES, new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 160 }));
         HideoutACES = Config.Bind("Hideout", "ACES", new Vector3(8, -0.1f, 8), new ConfigDescription("", null, new ConfigurationManagerAttributes { Order = 150, IsAdvanced = true }));
