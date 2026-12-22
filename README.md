@@ -66,3 +66,5 @@ The original project is MIT licensed, and this fork keeps that licence. See `LIC
 ## Disclaimer
 
 This project is an unofficial modification of the original Amands Graphics. It is not affiliated with or endorsed by the original developers.
+
+[hazardnewt](https://hazardnewt.github.io)
