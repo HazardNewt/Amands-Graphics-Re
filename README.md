@@ -33,13 +33,14 @@ Settings are in `BepInEx/config` and can be edited in-game with the BepInEx Conf
 
 By default the graphics can be toggled in a raid with the configured toggle key (Insert).
 
-## Known limitations
+## Known limitations/Issues
 
 - **Sun Color** may do nothing if another mod rebuilds the sun gradient, for example a weather or sky mod. When this happens, AmandsGraphics logs a line and leaves the gradient alone.
 - **Sun Mesh Brightness and Sky Brightness** have no visible effect on Icebreaker while its `StaticSkybox` option is on.
 - **Terminal and Icebreaker** are set at night, so sun-based settings are hard to see.
 - Some Amands effects, such as Flashlight and Bloom Intensity, depend on the camera components the map provides, and may do nothing on custom maps.
-
+- **SurroundDOF** and **OpticDOF** Zoom setting does nothing.
+  
 ## Reporting issues
 
 Please attach `BepInEx/LogOutput.log` and say which map you were on. Lines starting with `[AmandsGraphics]` are the most useful.
