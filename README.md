@@ -50,6 +50,10 @@ Please attach `BepInEx/LogOutput.log` and say which map you were on. Lines start
 - **Original authors:** Amands2Mello and ArchangelWTF. All original work remains theirs.
 - Map support by the maintainers of ManimalIcebreaker and ManimalTerminal is not part of this mod; it only adds compatibility with them.
 
+## Virus total results.
+
+ [Results](https://www.virustotal.com/gui/file/78d0ec8d798f1836fd8c75bacd25bbb599134a54da34f300bc18ff3c621475ae?nocache=1)
+
 ## Licence
 
 The original project is MIT licensed, and this fork keeps that licence. See `LICENSE`.
