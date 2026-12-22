@@ -19,6 +19,7 @@ The map-specific code only runs on these maps. Without the map mods installed, t
 - **Override Ambient** (Icebreaker and Terminal). Mystical Glow and Night AmbientLight add light on top of the map's own ambient instead of replacing it, and the map's original ambient is restored when they are switched off.
 - **More robust updates.** An error in one effect no longer stops the others. The first failure of each is logged.
 - **Late lookups.** The weather controller, sky and level settings are looked up again if they don't exist yet when the camera first enables, which is the case on custom maps.
+- **Removed fog tampering.** Removed anything related to fog, this allows the use of something like [FogSix](https://github.com/matsixx/FogSix).
 
 ## Installation
 
