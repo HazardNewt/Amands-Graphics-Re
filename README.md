@@ -2,6 +2,9 @@
 
 An updated iteration of **Amands Graphics** for SPT 4.1.x, with support for specific modded maps and a number of fixes to the original.
 
+![Ice-Breaker](images/showcaseice1.png)
+![Terminal](images/showcaseterm1.png)
+
 ## Supported maps
 
 All the maps from the original mod, plus:
